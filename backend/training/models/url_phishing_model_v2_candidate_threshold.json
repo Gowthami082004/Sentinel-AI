@@ -1,0 +1,12 @@
+{
+    "model_version": "URL-Normalized-Redirect-Aware-Hashing-LogisticRegression-v2",
+    "selected_threshold": 0.31793599063785216,
+    "selection_method": "maximum_phishing_f1_on_validation_set",
+    "validation_best_f1": 0.9859641792178686,
+    "positive_class": 1,
+    "class_convention": {
+        "0": "Legitimate",
+        "1": "Phishing"
+    },
+    "random_state": 42
+}

@@ -1,17 +1,1464 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sentinel AI | Security Dashboard</title>
+
+    <link rel="stylesheet" href="tailwind.css">
     <link rel="stylesheet" href="popup.css">
-    <title>Sentinel AI</title>
 </head>
 
 <body>
 
-    <h1>🛡️ Sentinel AI</h1>
-git
-    <p>Secure Browsing Assistant</p>
+<canvas id="ambientSparkles" class="ambient-sparkles" aria-hidden="true"></canvas>
+
+<main class="dashboard-container">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <img class="brand-mark" src="assets/sentinel-mark.png" alt="" width="46" height="46">
+            <div class="brand-copy">
+            <h1>Sentinel AI</h1>
+            <p>Secure browsing intelligence</p>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>Protected Site </span>
+            </div>
+            <button id="expandDashboard" class="expand-dashboard-btn" type="button" title="Open a resizable Sentinel AI window" aria-label="Open a resizable Sentinel AI window">
+                <span aria-hidden="true">⤢</span>
+                <span class="expand-label">Expand</span>
+            </button>
+        </div>
+
+    </header>
+
+
+    <!-- CURRENT WEBSITE DETECTION -->
+    <section class="website-section reveal-on-scroll">
+
+        <div class="section-heading">
+
+            <h2>Current website</h2>
+
+            <span class="live-indicator">LIVE</span>
+
+        </div>
+
+        <div class="website-box">
+
+            <p class="label">Currently Browsing</p>
+
+            <p id="currentWebsite">
+                Detecting current website...
+            </p>
+
+            <div class="website-status-row">
+
+                <span class="label">Security Status</span>
+
+                <span id="websiteStatus" class="risk-badge">
+                    Scan Not Started
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MANUAL URL SCANNER -->
+    <section class="scanner-section reveal-on-scroll">
+
+        <h2>Website security scanner</h2>
+
+        <p class="section-description">
+            Check a website URL before visiting it.
+        </p>
+
+        <div class="scanner-input-group">
+
+            <input
+                type="text"
+                id="urlInput"
+                placeholder="Enter website URL..."
+                autocomplete="off"
+            >
+
+            <button id="scanButton" class="scan-btn">
+                Scan Website
+            </button>
+
+        </div>
+
+        <div
+            id="scanResult"
+            class="result-box"
+            aria-live="polite"
+        >
+            Your scan results will appear here.
+        </div>
+
+        <div id="securityWarning" class="security-warning" role="status" aria-live="assertive" hidden></div>
+
+    </section>
+
+
+    <!-- SECURITY DASHBOARD -->
+    <section class="features-section">
+
+        <div class="dashboard-heading">
+
+            <div>
+
+                <h2>Security intelligence</h2>
+
+                <p class="section-description">
+                    Explore your website security analysis.
+                </p>
+
+            </div>
+
+            <span class="feature-count">SENTINEL AI FEATURES</span>
+
+        </div>
+
+
+        <!-- FEATURE GRID -->
+        <div class="feature-grid">
+
+
+            <!-- 1. URL ANALYSIS -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="urlAnalysis"
+                    aria-expanded="true"
+                    aria-controls="urlAnalysis"
+                >
+
+
+                    <span class="feature-title">
+                        URL Analysis
+                        <small>Suspicious URL Detection</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="urlAnalysis">
+
+                    <h3>URL Security Analysis</h3>
+
+                    <p class="url-analysis-intro">Each result below is evaluated from the address you enter and updates as you edit it.</p>
+
+                    <div class="metric-grid">
+                        <div class="metric-tile">
+                            <span>Signals found</span>
+                            <strong id="urlSignalCount">--</strong>
+                        </div>
+                        <div class="metric-tile">
+                            <span>Domain status</span>
+                            <strong id="domainStatusValue">Not scanned</strong>
+                        </div>
+                        <div class="metric-tile">
+                            <span>URL-only risk</span>
+                            <strong id="urlRiskValue" class="url-risk-value">Waiting</strong>
+                        </div>
+                    </div>
+
+                    <div id="urlRiskAlert" class="url-risk-alert" role="alert" aria-live="assertive" hidden>
+                        <span class="url-risk-alert-icon" aria-hidden="true">!</span>
+                        <div class="url-risk-alert-copy">
+                            <strong id="urlRiskAlertTitle">Dangerous URL detected</strong>
+                            <span id="urlRiskAlertMessage">Avoid visiting this address or entering sensitive information.</span>
+                        </div>
+                    </div>
+
+                    <section class="live-url-checks" aria-live="polite" aria-labelledby="liveUrlChecksTitle">
+                        <div class="live-url-checks-heading">
+                            <h4 id="liveUrlChecksTitle">Live checks for this site</h4>
+                            <span>Updates as the URL changes</span>
+                        </div>
+                        <ul id="urlCheckResults" class="url-check-results">
+                            <li class="url-check-empty">Run a scan to see these checks evaluated for the selected website.</li>
+                        </ul>
+                    </section>
+
+                    <div class="analysis-result">
+
+                        <strong>Evidence from this URL</strong>
+
+                        <p id="urlResult">
+                            URL analysis results will appear here.
+                        </p>
+                        <ul id="urlEvidence" class="evidence-list">
+                            <li>Run a scan to see the URL signals evaluated.</li>
+                        </ul>
+
+                        <div class="tip-box">
+                            <b>How to use this</b>
+                            <span>Look for misspelled brand names, unexpected subdomains, and addresses that differ from the official site.</span>
+                        </div>
+
+                    </div>
+
+   
+                
+<details class="url-check-help">
+
+    <summary>URL-specific analysis</summary>
+
+    <div class="url-signal-details" aria-label="Personalized URL security explanations">
+
+        <!-- URL STRUCTURE -->
+        <div class="url-signal-detail">
+            <strong>URL structure</strong>
+
+            <span class="url-signal-result pending" data-url-signal="structure">
+                Enter a URL to evaluate its structure.
+            </span>
+
+            <small>
+                Why it matters: Embedded login credentials and unusual
+                port numbers can make a destination harder to interpret
+                and verify. These patterns deserve attention but do not
+                independently prove malicious activity.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read URL structure analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- IP AND HOSTNAME -->
+        <div class="url-signal-detail">
+            <strong>IP and hostname</strong>
+
+            <span class="url-signal-result pending" data-url-signal="hostname">
+                Enter a URL to inspect its hostname.
+            </span>
+
+            <small>
+                Why it matters: The hostname identifies the destination
+                of a website. Direct IP addresses, unusually deep
+                subdomains, and unfamiliar domain structures can make
+                the actual destination less obvious.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read IP and hostname analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- CHARACTERS AND ENCODING -->
+        <div class="url-signal-detail">
+            <strong>Characters and encoding</strong>
+
+            <span class="url-signal-result pending" data-url-signal="encoding">
+                Enter a URL to inspect its characters.
+            </span>
+
+            <small>
+                Why it matters: Unusual symbols, misleading punctuation,
+                and encoded hostname characters can sometimes be used
+                to make deceptive website addresses resemble familiar
+                domains.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read characters and encoding analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- LENGTH AND KEYWORDS -->
+        <div class="url-signal-detail">
+            <strong>Length and keywords</strong>
+
+            <span class="url-signal-result pending" data-url-signal="length">
+                Enter a URL to evaluate its length and keywords.
+            </span>
+
+            <small>
+                Why it matters: Long addresses and terms such as login,
+                verify, or secure can provide useful context. However,
+                these words are also used by legitimate websites and
+                should never be treated as proof of phishing.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read length and keywords analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- IMPERSONATION -->
+        <div class="url-signal-detail">
+            <strong>Impersonation</strong>
+
+            <span class="url-signal-result pending" data-url-signal="impersonation">
+                Enter a URL to inspect possible brand impersonation.
+            </span>
+
+            <small>
+                Why it matters: Similar-looking domain names may be
+                used to imitate familiar brands. Sentinel AI compares
+                configured brand patterns, but this is not a complete
+                brand reputation or ownership verification service.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read impersonation analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- URL ENTROPY -->
+        <div class="url-signal-detail">
+            <strong>URL entropy</strong>
+
+            <span class="url-signal-result pending" data-url-signal="entropy">
+                Enter a URL to measure hostname and path entropy.
+            </span>
+
+            <small>
+                Why it matters: Random-looking hostname and path text can
+                be one useful clue. High entropy alone does not prove
+                phishing and may appear on legitimate services.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read URL entropy analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- HTTPS -->
+        <div class="url-signal-detail">
+            <strong>HTTPS</strong>
+
+            <span class="url-signal-result pending" data-url-signal="transport">
+                Enter a URL to inspect its connection scheme.
+            </span>
+
+            <small>
+                Why it matters: HTTPS encrypts information exchanged
+                between your browser and the website. However, even
+                fraudulent websites can use HTTPS, so encryption
+                alone does not establish trustworthiness.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read HTTPS analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+
+        <!-- AI ESTIMATE -->
+        <div class="url-signal-detail">
+            <strong>AI estimate</strong>
+
+            <span class="url-signal-result pending" data-url-signal="model">
+                The model estimate appears after URL evaluation.
+            </span>
+
+            <small>
+                Why it matters: Sentinel AI's trained machine-learning
+                model evaluates URL patterns learned from its training
+                dataset. Its output is a screening estimate, not a
+                guarantee or independently verified website reputation.
+            </small>
+
+            <button type="button" class="card-voice-btn" aria-label="Read AI estimate analysis" title="Listen">
+                🎙️
+            </button>
+        </div>
+
+    </div>
+
+</details>
+</article>
+
+
+            <!-- 2. WEBPAGE CONTENT ANALYSIS -->
+            <article class="feature-card">
+
+    <button
+        class="feature-btn"
+        type="button"
+        data-target="contentAnalysis"
+        aria-expanded="true"
+        aria-controls="contentAnalysis"
+    >
+        <span class="feature-title">
+            Content Analysis
+            <small>Real-Time Webpage Threat Detection</small>
+        </span>
+
+        <span class="expand-icon">+</span>
+    </button>
+
+
+    <div class="feature-content active" id="contentAnalysis">
+
+        <h3>Webpage Security Intelligence</h3>
+
+        <p>
+            Sentinel AI continuously checks visible webpage content,
+            forms, links, and suspicious security-related messages.
+        </p>
+
+
+        <!-- LIVE MONITORING STATUS -->
+
+        <div class="content-live-status">
+
+            <span class="live-indicator" id="contentLiveIndicator"></span>
+
+            <span id="contentLiveStatus">
+                Waiting for webpage analysis
+            </span>
+
+            <span id="contentLastAnalyzed">
+                Not analyzed yet
+            </span>
+
+        </div>
+
+
+        <!-- THREAT SCORE -->
+
+        <div class="analysis-result">
+
+            <div class="metric-heading">
+
+                <strong>Scam Indicator Score</strong>
+
+                <span
+                    id="scamProbability"
+                    class="metric-value"
+                >
+                    Not analyzed
+                </span>
+
+            </div>
+
+
+            <div
+                class="meter meter-red"
+                id="contentMeterContainer"
+                role="meter"
+                aria-label="Page content indicator score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+            >
+                <span id="contentMeter"></span>
+            </div>
+
+
+            <div class="content-threat-status">
+
+                <span>Threat Classification</span>
+
+                <strong id="contentThreatLevel">
+                    Awaiting Analysis
+                </strong>
+
+            </div>
+
+
+            <p id="contentResult">
+                Scan a webpage to analyze its content for potential threats.
+            </p>
+
+                </div>
+
+
+        <!-- CONTENT RISK SUMMARY -->
+
+       <!-- CONTENT RISK SUMMARY -->
+
+<div class="content-risk-summary">
+
+    <div class="content-summary-heading">
+        <div>
+            <span class="content-summary-eyebrow">SECURITY OVERVIEW</span>
+            <h4>Content Risk Summary</h4>
+            <p>Combined insights from URL and webpage analysis.</p>
+        </div>
+
+        <span class="summary-status-dot"></span>
+    </div>
+
+    <div class="content-summary-grid">
+
+        <!-- CONTENT SCORE -->
+        <div class="content-summary-card">
+
+            <span class="summary-card-label">Content Indicator Score</span>
+
+            <div class="summary-score-row">
+                <strong id="contentIndicatorScore">--</strong>
+                <span>/100</span>
+            </div>
+
+            <div class="summary-mini-meter">
+                <span id="contentIndicatorMeter"></span>
+            </div>
+
+            <small>Webpage indicators</small>
+
+        </div>
+
+        <!-- CONTENT CLASSIFICATION -->
+        <div class="content-summary-card">
+
+            <span class="summary-card-label">Content Risk</span>
+
+            <strong
+                id="contentRiskClassification"
+                class="summary-risk-value pending"
+            >
+                Not analyzed
+            </strong>
+
+            <small>Page content assessment</small>
+
+        </div>
+
+        <!-- URL TRUST -->
+        <div class="content-summary-card">
+
+            <span class="summary-card-label">URL-Based Trust</span>
+
+            <div class="summary-score-row">
+                <strong id="contentUrlTrust">--</strong>
+                <span>/100</span>
+            </div>
+
+            <small>URL model indicator</small>
+
+        </div>
+
+        <!-- OVERALL RISK -->
+        <div class="content-summary-card overall-summary-card">
+
+            <span class="summary-card-label">Overall Risk</span>
+
+            <strong
+                id="contentOverallRisk"
+                class="summary-risk-value pending"
+            >
+                Not analyzed
+            </strong>
+
+            <small>Highest detected risk level</small>
+
+        </div>
+
+    </div>
+
+    <div class="content-summary-footer">
+        <span class="summary-footer-icon">✦</span>
+        <span>Sentinel AI evaluates URL and webpage indicators independently.</span>
+    </div>
+
+</div>
+
+
+        <!-- DETECTION CATEGORIES -->
+<div class="content-section">
+
+    <h4 class="visual-section-title">
+        <span class="section-icon">🛡️</span>
+        Detection Categories
+    </h4>
+
+    <div class="content-category-list" id="contentCategories">
+
+        <div class="category-empty">
+            <span class="category-empty-icon">⌕</span>
+            <span>Waiting for security analysis...</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PAGE SECURITY SIGNALS -->
+<div class="content-section">
+
+    <h4 class="visual-section-title">
+        <span class="section-icon">◈</span>
+        Page Security Signals
+    </h4>
+
+    <div class="content-security-grid">
+
+        <!-- LOGIN FORMS -->
+        <div class="security-signal signal-login">
+
+            <div class="signal-top">
+                <span class="signal-icon">🔐</span>
+                <span class="signal-status-dot"></span>
+            </div>
+
+            <strong id="loginFormCount">--</strong>
+
+            <span class="signal-label">Login Forms</span>
+            <small>Authentication elements</small>
+
+        </div>
+
+
+        <!-- SENSITIVE FIELDS -->
+        <div class="security-signal signal-sensitive">
+
+            <div class="signal-top">
+                <span class="signal-icon">⚠️</span>
+                <span class="signal-status-dot"></span>
+            </div>
+
+            <strong id="sensitiveFieldCount">--</strong>
+
+            <span class="signal-label">Sensitive Fields</span>
+            <small>Potentially sensitive inputs</small>
+
+        </div>
+
+
+        <!-- SUSPICIOUS LINKS -->
+        <div class="security-signal signal-links">
+
+            <div class="signal-top">
+                <span class="signal-icon">🔗</span>
+                <span class="signal-status-dot"></span>
+            </div>
+
+            <strong id="suspiciousLinkCount">--</strong>
+
+            <span class="signal-label">Suspicious Links</span>
+            <small>Potentially unsafe links</small>
+
+        </div>
+
+
+        <!-- EXTERNAL FORMS -->
+        <div class="security-signal signal-external">
+
+            <div class="signal-top">
+                <span class="signal-icon">🌐</span>
+                <span class="signal-status-dot"></span>
+            </div>
+
+            <strong id="externalFormCount">--</strong>
+
+            <span class="signal-label">External Forms</span>
+            <small>Cross-domain submissions</small>
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- DETECTED EVIDENCE -->
+
+        <div class="content-section">
+
+            <h4>Detected Evidence</h4>
+
+            <ul id="contentEvidence" class="evidence-list">
+
+                <li>
+                    No webpage evidence collected yet.
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- SECURITY RECOMMENDATIONS -->
+
+        <div class="tip-box">
+
+            <b>Sentinel AI Recommendation</b>
+
+            <span id="contentAdvice">
+                Review the webpage before entering passwords,
+                OTPs, or payment information.
+            </span>
+
+        </div>
+
+
+        <!-- ANALYSIS INFORMATION -->
+
+        <div class="content-disclaimer">
+
+            <small>
+                Content detection uses rule-based indicators.
+                The score is not a calibrated probability and
+                does not guarantee that a webpage is safe.
+            </small>
+
+        </div>
+
+    </div>
+
+</article>
+
+            <!-- 3. AI/ML PHISHING DETECTION -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="phishingDetection"
+                    aria-expanded="true"
+                    aria-controls="phishingDetection"
+                >
+
+                
+
+                    <span class="feature-title">
+                        AI/ML Detection
+                        <small>Phishing Prediction</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="phishingDetection">
+
+                    <h3>AI-Powered Phishing Detection</h3>
+
+                    <p>
+                        Uses the trained URL model to estimate phishing risk from address and domain features. Page text is assessed separately.
+                    </p>
+
+                
+
+                    <div class="analysis-result">
+
+                        <div class="metric-heading">
+        <strong>Model Prediction</strong>
+        <span id="predictionBadge" class="result-badge">Not analyzed</span>
+    </div>
+
+    <p id="aiPrediction">
+        ML prediction will appear here.
+    </p>
+
+    <p id="phishingProbability">
+        Phishing Probability: Not Available
+    </p>
+
+                        <section class="ai-url-signals" aria-labelledby="aiUrlSignalsTitle">
+                            <h4 id="aiUrlSignalsTitle">Explainable URL signals</h4>
+                            <p class="ai-url-signals-intro">Heuristic URL indicators complement the model estimate; they are not separate model predictions.</p>
+                            <ul id="aiUrlSignals" class="ai-url-signals-list" aria-live="polite">
+                                <li class="ai-url-signal pending">Run a URL scan to see brand, domain structure, and entropy findings.</li>
+                            </ul>
+                        </section>
+
+                        <div class="probability-row">
+                            <span>Phishing estimate</span>
+                            <span id="phishingBarLabel">--</span>
+                        </div>
+                        <div class="meter meter-red" role="meter" aria-label="Phishing estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <span id="phishingMeter"></span>
+                        </div>
+                        <div class="probability-row">
+                            <span>Legitimate estimate</span>
+                            <span id="legitimateBarLabel">--</span>
+                        </div>
+                        <div class="meter meter-blue" role="meter" aria-label="Legitimate estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <span id="legitimateMeter"></span>
+                        </div>
+                        <div class="tip-box">
+                            <b>Interpretation</b>
+                            <span>These percentages are the model's estimates from the URL. They are not guarantees or calibrated real-world probabilities.</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 4. EXPLAINABLE AI -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="xaiAnalysis"
+                    aria-expanded="true"
+                    aria-controls="xaiAnalysis"
+                >
+
+                  
+
+                    <span class="feature-title">
+                        Explainable AI
+                        <small>Understand Security Decisions</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="xaiAnalysis">
+
+                    <h3>Explainable AI (XAI)</h3>
+
+                    <p class="feature-intro">Feature contributions show which URL inputs pushed the model toward each class.</p>
+
+                    <div class="xai-key">
+                        <span><i class="key-dot key-risk"></i> Supports phishing</span>
+                        <span><i class="key-dot key-safe"></i> Supports legitimate</span>
+                    </div>
+
+                    <section class="xai-module" aria-labelledby="xaiInvestigationTitle">
+                        <h4 id="xaiInvestigationTitle">AI Live Investigation</h4>
+                        <p class="xai-module-note">Stages update from the scan response. Findings are only shown when the corresponding check returns data.</p>
+                        <ol id="xaiInvestigationTimeline" class="xai-timeline" aria-live="polite">
+                            <li data-stage="domain"><span class="xai-stage-dot"></span><span><strong>Domain inspection</strong><small>Waiting for scan</small></span><time></time></li>
+                            <li data-stage="brand"><span class="xai-stage-dot"></span><span><strong>Brand intelligence</strong><small>Waiting for scan</small></span><time></time></li>
+                            <li data-stage="structure"><span class="xai-stage-dot"></span><span><strong>URL structure</strong><small>Waiting for scan</small></span><time></time></li>
+                            <li data-stage="entropy"><span class="xai-stage-dot"></span><span><strong>Entropy analysis</strong><small>Waiting for scan</small></span><time></time></li>
+                            <li data-stage="model"><span class="xai-stage-dot"></span><span><strong>ML evaluation</strong><small>Waiting for scan</small></span><time></time></li>
+                            <li data-stage="reasoning"><span class="xai-stage-dot"></span><span><strong>XAI reasoning</strong><small>Waiting for scan</small></span><time></time></li>
+                        </ol>
+                    </section>
+
+                    <section class="xai-module xai-narrator" aria-labelledby="xaiNarratorTitle">
+                        <h4 id="xaiNarratorTitle">AI Voice Narrator</h4>
+                        <p class="xai-module-note">Speech synthesizes this scan’s findings; it is not a separate security decision.</p>
+                        <div class="xai-voice-core" id="xaiVoiceCore" aria-hidden="true"><span class="xai-core-orb">S</span><span class="xai-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                        <div class="xai-voice-controls">
+                            <button type="button" id="xaiSpeakButton">Play</button>
+                            <button type="button" id="xaiPauseButton" disabled>Pause</button>
+                            <button type="button" id="xaiReplayButton" disabled>Replay</button>
+                            <label>Voice <select id="xaiVoiceSelect" aria-label="Narration voice"><option value="">Default</option></select></label>
+                            <label>Speed <input id="xaiVoiceRate" type="range" min="0.7" max="1.3" step="0.1" value="1" aria-label="Narration speed"><span id="xaiVoiceRateValue">1×</span></label>
+                        </div>
+                        <p id="xaiSubtitles" class="xai-subtitles" aria-live="polite">Scan results will be narrated here.</p>
+                    </section>
+
+                    <section class="xai-module" aria-labelledby="xaiRadarTitle">
+                        <h4 id="xaiRadarTitle">Live Threat Intelligence Radar</h4>
+                        <p class="xai-module-note">Statuses reflect returned checks and model output; no animated or randomized threat scores.</p>
+                        <div class="xai-radar-layout">
+                            <div class="xai-radar" aria-hidden="true"><span class="xai-radar-sweep"></span><span class="xai-radar-center">URL<br>SCAN</span><i class="radar-dot radar-brand" data-signal="brand"></i><i class="radar-dot radar-structure" data-signal="structure"></i><i class="radar-dot radar-entropy" data-signal="entropy"></i><i class="radar-dot radar-model" data-signal="model"></i><i class="radar-dot radar-security" data-signal="security"></i></div>
+                            <ul id="xaiRadarSignals" class="xai-radar-signals" aria-live="polite">
+                                <li class="unavailable"><i></i>Brand impersonation <span>Unavailable</span></li>
+                                <li class="unavailable"><i></i>Domain structure <span>Unavailable</span></li>
+                                <li class="unavailable"><i></i>URL entropy <span>Unavailable</span></li>
+                                <li class="unavailable"><i></i>ML prediction <span>Unavailable</span></li>
+                                <li class="unavailable"><i></i>URL security signals <span>Unavailable</span></li>
+                            </ul>
+                        </div>
+                        <div class="xai-radar-legend"><span>Clear</span><span>Review</span><span>Strong warning</span><span>Unavailable</span></div>
+                    </section>
+
+                    <section class="xai-module" aria-labelledby="xaiAnatomyTitle">
+                        <h4 id="xaiAnatomyTitle">Interactive URL Anatomy</h4>
+                        <p class="xai-module-note">Select a highlighted component to see why it matters. Select “Explain” to hear that finding.</p>
+                        <div id="xaiUrlAnatomy" class="xai-url-anatomy"><span>URL components will appear after a scan.</span></div>
+                        <p id="xaiAnatomyExplanation" class="xai-anatomy-explanation" aria-live="polite">Run a URL scan to inspect its components.</p>
+                        <button type="button" id="xaiExplainComponent" disabled>Explain component aloud</button>
+                    </section>
+
+                    <section class="xai-module" aria-labelledby="xaiHeuristicTitle">
+                        <h4 id="xaiHeuristicTitle">Separate Heuristic Indicators</h4>
+                        <p class="xai-module-note">These rule based signals are not model coefficients or probabilities.</p>
+                        <ul id="xaiHeuristicSignals" class="xai-heuristic-list">
+                            <li class="unavailable">Run a scan to view configured heuristic indicators.</li>
+                        </ul>
+                    </section>
+
+                    <h4 class="xai-model-heading">ML model feature contributions</h4>
+                    <p class="xai-module-note">Contribution bars below are model inputs only. Positive values extend right; negative values extend left.</p>
+
+                    <ul id="xaiReasons">
+
+                        <li>
+                            Explanations will appear after analysis.
+                        </li>
+
+                    </ul>
+
+                    <div class="tip-box">
+                        <b>Reading the explanation</b>
+                        <span>Each contribution is one model input's influence for this URL. Positive supports phishing; negative supports legitimate. It does not prove why a site is harmful.</span>
+                    </div>
+
+                    <section class="xai-module" aria-labelledby="xaiDecisionTitle">
+                        <h4 id="xaiDecisionTitle">AI Decision Summary</h4>
+                        <p id="xaiDecisionSummary" class="xai-anatomy-explanation">The scan summary will appear after analysis.</p>
+                    </section>
+                    <section class="xai-module" aria-labelledby="xaiRecommendationTitle">
+                        <h4 id="xaiRecommendationTitle">Security Recommendation</h4>
+                        <p id="xaiSecurityRecommendation" class="xai-anatomy-explanation">Run a scan to receive guidance based on its results.</p>
+                    </section>
+
+                </div>
+
+            </article>
+
+
+            <!-- 5. WEBSITE TRUST SCORE -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="trustScore"
+                    aria-expanded="true"
+                    aria-controls="trustScore"
+                >
+
+                
+
+                    <span class="feature-title">
+                        Trust Score
+                        <small>Website Trustworthiness</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="trustScore">
+
+                    <h3>Website Trust Score</h3>
+
+                    <p>
+                        Displays a numerical estimate of website
+                        trustworthiness based on available security indicators.
+                    </p>
+
+                    <div class="score-display trust-score-display">
+                        <div id="trustScoreRing" class="trust-score-ring" role="meter" aria-label="Estimated website trust score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                            <div class="trust-score-ring-inner">
+                                <span id="trustValue">--/100</span>
+                                <small>Estimated Trust Score</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="meter meter-blue" role="meter" aria-label="Website trust estimate" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="trustMeter"></span>
+                    </div>
+
+                    <p id="trustDescription">
+                        Trust score information will appear here.
+                    </p>
+
+                    <div class="tip-box">
+                        <b>Score meaning</b>
+                        <span>This is the inverse of the combined URL risk score. It does not assess reputation, ownership, or the full page.</span>
+                    </div>
+
+                    <div class="trust-overview">
+                        <div><span>Trust level</span><strong id="trustLevelBadge" class="trust-level-badge">Not Analysed</strong></div>
+                        <div><span>Website status</span><strong id="trustWebsiteStatus">Waiting for URL analysis</strong></div>
+                    </div>
+
+                    <div class="trust-risk-cards">
+                        <div><span>URL model risk</span><strong id="trustModelRisk">Not Analysed</strong></div>
+                        <div><span>Structural risk</span><strong id="trustStructuralRisk">Not Analysed</strong></div>
+                    </div>
+
+                    <section class="trust-breakdown-section" aria-labelledby="trustBreakdownTitle">
+                        <h4 id="trustBreakdownTitle">Security indicator breakdown</h4>
+                        <ul id="trustBreakdown" class="trust-breakdown" aria-live="polite">
+                            <li class="not-analysed"><strong>Run a URL scan to evaluate each indicator.</strong></li>
+                        </ul>
+                    </section>
+
+                    <section class="trust-extra-section">
+                        <h4>Trust analysis summary</h4>
+                        <p id="trustAnalysisSummary">A summary will appear after the URL is analysed.</p>
+                    </section>
+
+                    <details class="trust-calculation">
+                        <summary>How the score is calculated</summary>
+                        <p><strong>Website Trust Score = 100 − Combined URL Risk Score.</strong></p>
+                        <p>The backend combines its model risk estimate with structural URL risk, then applies recognized-host handling. Structural URL risk aggregates configured URL check risk points. The indicators below are check results, not separate trust scores.</p>
+                        <ul>
+                            <li>90–100: Highly Trusted</li>
+                            <li>70–89: Generally Trusted</li>
+                            <li>40–69: Moderate Trust</li>
+                            <li>20–39: Low Trust</li>
+                            <li>0–19: Very Low Trust</li>
+                        </ul>
+                        <small>These are interface categories, not proof that a website is safe or malicious.</small>
+                    </details>
+
+                    <p class="trust-security-notice">The Website Trust Score is an automated estimate from available URL security indicators. It does not verify ownership, business legitimacy, reputation, server security, or every page element. Use caution before sharing personal or financial information.</p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 6. RISK CLASSIFICATION -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="riskClassification"
+                    aria-expanded="true"
+                    aria-controls="riskClassification"
+                >
+
+                   
+
+                    <span class="feature-title">
+                        Risk Classification
+                        <small>Website Risk Level</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="riskClassification">
+
+                    <h3>Website Risk Classification</h3>
+
+                    <p>
+                        Categorizes the estimated website risk level
+                        using security analysis results.
+                    </p>
+
+                    <div class="risk-levels">
+
+                        <span class="safe">Safe · 0–34</span>
+
+                        <span class="suspicious">Review · 35–69</span>
+
+                        <span class="dangerous">High · 70–100</span>
+
+                    </div>
+
+                    <p id="riskLevel">
+                        Not Classified
+                    </p>
+
+                    <div class="meter meter-risk" role="meter" aria-label="Combined website triage score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="riskMeter"></span>
+                    </div>
+
+                    <p id="riskDescription">
+                        Risk classification details will appear here.
+                    </p>
+
+                    <div class="tip-box">
+                        <b>Decision rule</b>
+                        <span>Sentinel shows the strongest current signal. A low score still cannot prove a website is safe.</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 7. SECURITY ALERTS -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="securityAlerts"
+                    aria-expanded="true"
+                    aria-controls="securityAlerts"
+                >
+
+                    
+
+                    <span class="feature-title">
+                        Security Alerts
+                        <small>Threat Notifications</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="securityAlerts">
+
+                    <h3>AI Security Alert Centre</h3>
+                    <p>Alerts use returned URL and webpage analysis. A scan alone does not create a threat warning.</p>
+
+                    <section class="alert-live-status" aria-live="polite">
+                        <span id="alertLiveIndicator" class="alert-live-dot"></span>
+                        <div><strong id="alertLiveStatus">Waiting for a website scan</strong><small id="alertLiveWebsite">No website analysed yet</small></div>
+                    </section>
+
+                    <div class="analysis-result alert-latest-card" id="alertLatestCard" data-severity="none">
+                        <div class="alert-card-heading"><strong>Latest Security Alert</strong><span id="alertSeverityBadge" class="alert-severity-badge informational">No alert</span></div>
+                        <h4 id="alertTitle">No alert raised</h4>
+                        <p class="alert-website-line"><strong>Website:</strong> <span id="alertWebsite">Scan a website to see its alert status.</span></p>
+                        <p class="alert-website-line"><strong>Domain:</strong> <span id="alertDomain">Not analysed</span></p>
+                        <p class="alert-meta-line"><span id="alertSource">Detection source: Not analysed</span><time id="alertTimestamp"></time></p>
+                        <p id="alertMessage">No configured warning has been detected yet.</p>
+                        <h5>Detection evidence</h5>
+                        <ul id="alertEvidence" class="alert-evidence"><li>Evidence will appear when a check returns a finding.</li></ul>
+                        <h5>Recommended actions</h5>
+                        <ul id="alertSuggestions" class="suggestion-list"><li>Verify the website address before sharing sensitive information.</li></ul>
+                        <div class="alert-actions">
+                            <button type="button" id="alertRescanButton">Re-scan Website</button>
+                            <button type="button" id="alertViewEvidenceButton">View Detection Evidence</button>
+                            <button type="button" id="alertExplainButton" aria-expanded="false" aria-controls="alertExplanation">Understand This Alert →</button>
+                        </div>
+                        <section id="alertExplanation" class="alert-explanation" hidden>
+                            <h5>Why this alert was generated</h5>
+                            <p id="alertExplanationText">An explanation will appear after analysis.</p>
+                        </section>
+                    </div>
+
+                    <section class="alert-smart-recommendations">
+                        <h4>Smart Recommendations</h4>
+                        <p>Recommendations use recorded explicit scan patterns only.</p>
+                        <ul id="alertBehaviorRecommendations"><li>Scan websites to build a local risk history.</li></ul>
+                    </section>
+
+                </div>
+
+            </article>
+
+
+            <!-- 8. USER BEHAVIOUR ANALYSIS -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="behaviorAnalysis"
+                    aria-expanded="true"
+                    aria-controls="behaviorAnalysis"
+                >
+
+                  
+
+                    <span class="feature-title">
+                        Behaviour Analysis
+                        <small>Browsing Security Behaviour</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="behaviorAnalysis">
+
+                    <h3>User Behaviour Analysis</h3>
+
+                    <p>
+                        Summarizes only the websites you explicitly scan. Sentinel AI does not monitor unrelated tabs or browsing activity.
+                    </p>
+
+                    <ul>
+                        <li>Scanned hostnames</li>
+                        <li>URL and page indicator scores</li>
+                        <li>Risk classifications</li>
+                        <li>Recent scan history</li>
+                    </ul>
+
+                    <div class="metric-grid">
+                        <div class="metric-tile">
+                            <span>Scans recorded</span>
+                            <strong id="behaviorScanCount">0</strong>
+                        </div>
+                        <div class="metric-tile">
+                            <span>Elevated signals</span>
+                            <strong id="behaviorElevatedCount">0</strong>
+                        </div>
+                    </div>
+
+                    <p id="behaviorResult">
+                        Behaviour analysis information will appear here.
+                    </p>
+
+                </div>
+
+            </article>
+
+
+            <!-- 9. CYBER RISK SCORE -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="cyberRisk"
+                    aria-expanded="true"
+                    aria-controls="cyberRisk"
+                >
+
+                
+                    <span class="feature-title">
+                        Cyber Risk Score
+                        <small>Overall User Risk</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="cyberRisk">
+
+                    <h3>Your Cyber Risk Score</h3>
+
+                    <p>
+                        Represents the user's overall cybersecurity
+                        risk based only on websites explicitly scanned in this browser profile.
+                    </p>
+
+                    <div class="score-display">
+
+                        <span id="cyberRiskValue">--/100</span>
+
+                        <small>Overall Cyber Risk</small>
+
+                    </div>
+
+                    <div class="meter meter-red" role="meter" aria-label="Cyber risk profile score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="cyberRiskMeter"></span>
+                    </div>
+
+                    <p id="cyberRiskDescription">
+                        Your cyber risk score will appear here.
+                    </p>
+
+                    <div class="tip-box">
+                        <b>How it is calculated</b>
+                        <span>The profile summarizes explicit scans only; newer scans have more influence. It is a learning aid, not a judgment of the user.</span>
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 10. CYBER TWIN -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="cyberTwin"
+                    aria-expanded="true"
+                    aria-controls="cyberTwin"
+                >
+
+                    
+
+                    <span class="feature-title">
+                        Cyber Twin
+                        <small>Personal Security Profile</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="cyberTwin">
+
+                    <h3>Your Cyber Twin Profile</h3>
+
+                    <p>
+                        Summarizes security patterns from websites you explicitly scan. It does not monitor other tabs or infer intent. Hostnames, scores, timestamps and detection indicators are stored in the local backend database; full URL paths, page text, passwords, OTPs and form values are not stored.
+                    </p>
+
+                    <div class="analysis-result">
+
+                        <strong>Your Cyber Twin</strong>
+
+                        <p id="cyberTwinProfile" class="profile-highlight">
+                            Your cybersecurity profile will appear here.
+                        </p>
+
+                        <div class="cyber-twin-metrics">
+                            <div><span>Recent scan events</span><strong id="twinTotalScans">0</strong></div>
+                            <div><span>Safe</span><strong id="twinSafeScans">0</strong></div>
+                            <div><span>Suspicious</span><strong id="twinSuspiciousScans">0</strong></div>
+                            <div><span>Dangerous</span><strong id="twinDangerousScans">0</strong></div>
+                            <div><span>Unique hostnames</span><strong id="twinUniqueHosts">0</strong></div>
+                            <div><span>Unique elevated hostnames</span><strong id="twinUniqueElevatedHosts">0</strong></div>
+                            <div><span>Repeat elevated encounters</span><strong id="twinRepeatEncounters">0</strong></div>
+                        </div>
+                        <p class="twin-muted">Counts and scores use the latest 30 recorded scans; the timeline can show up to 30 entries.</p>
+
+                        <div class="twin-score-card">
+                            <div><strong id="twinPersonalScore">Not available</strong><span>Personal Cybersecurity Score</span></div>
+                            <div><strong id="twinTrendStatus">Insufficient Data</strong><span>Historical exposure trend</span></div>
+                        </div>
+                        <p id="twinTrendDescription" class="twin-muted">Record at least four scans to compare earlier and recent exposure.</p>
+
+                        <strong>Observed Security Patterns</strong>
+                        <ul id="twinBehaviorInsights" class="twin-insights"><li>Record scans to identify repeated security exposure patterns.</li></ul>
+
+                        <strong>Risk Exposure Breakdown</strong>
+                        <div id="twinDimensions" class="twin-dimensions"></div>
+
+                        <strong>Previously Encountered Threats</strong>
+                        <p id="twinRepeatWarning" class="twin-repeat-warning" role="status" hidden></p>
+                        <ul id="twinThreatMemory" class="history-list"><li>No repeated elevated hostnames recorded.</li></ul>
+
+                        <strong>Your Security Journey</strong>
+                        <div class="twin-history-controls">
+                            <label for="cyberTwinHistoryFilter">Show</label>
+                            <select id="cyberTwinHistoryFilter">
+                                <option value="today">Today</option><option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option><option value="all">All records</option>
+                            </select>
+                            <button id="exportProfileButton" class="secondary-btn" type="button">Download PDF slip</button>
+                        </div>
+                        <div id="twinTrendChart" class="twin-trend-chart" role="img" aria-label="Recorded safe, suspicious and dangerous scan trend"></div>
+                        <p class="twin-chart-legend"><span class="safe-dot"></span> Safe <span class="suspicious-dot"></span> Suspicious <span class="dangerous-dot"></span> Dangerous</p>
+
+                        <strong>Security History</strong>
+
+                        <ul id="cyberTwinHistory" class="history-list">
+                            <li>Your security history will appear here.</li>
+                        </ul>
+
+                        <label class="twin-collection-toggle"><input id="twinHistoryCollection" type="checkbox" checked> Save future scans to Cyber Twin history</label>
+                        <p class="twin-muted">Turning this off keeps scanning available but stops new profile history records. Clearing history deletes this installation's records from the local backend database.</p>
+                        <button id="clearProfileButton" class="secondary-btn" type="button">Clear Cyber Twin History</button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- 11. AI CYBER COACH -->
+            <article class="feature-card">
+
+                <button
+                    class="feature-btn"
+                    type="button"
+                    data-target="cyberCoach"
+                    aria-expanded="true"
+                    aria-controls="cyberCoach"
+                >
+
+                   
+
+                    <span class="feature-title">
+                        AI Cyber Coach
+                        <small>Personalized Recommendations</small>
+                    </span>
+
+                    <span class="expand-icon">+</span>
+
+                </button>
+
+                <div class="feature-content active" id="cyberCoach">
+
+                    <h3>Personalized Security Recommendations</h3>
+
+                    <p>
+                        Turns your recorded scan patterns into practical next steps. Coaching updates when new scan evidence changes your profile; it does not infer intent or guarantee safety.
+                    </p>
+
+                    <div class="coach-profile-summary">
+                        <strong id="coachProfileHeadline">Your coaching profile is starting</strong>
+                        <p id="coachProfileSummary">Scan websites to build recommendations from your own recorded security indicators.</p>
+                    </div>
+
+                    <div class="coach-next-habit">
+                        <span>YOUR NEXT SECURITY HABIT</span>
+                        <p id="coachNextHabit">Check the registered domain before sharing sensitive information.</p>
+                    </div>
+
+                    <ul id="recommendations">
+
+                        <li class="coach-card">
+                            Recommendations will appear here.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer reveal-on-scroll">
+
+        <div class="footer-brand">
+            <img class="footer-mark" src="assets/sentinel-mark.png" alt="" width="34" height="34">
+            <h3>Sentinel AI</h3>
+        </div>
+
+        <p>Stay alert. Browse securely.</p>
+
+        <span>
+            AI-Powered Secure Browsing Assistant
+        </span>
+
+        <div class="footer-version">
+            Sentinel AI | Version 1.0
+        </div>
+
+    </footer>
+
+</main>
+
+<dialog id="featureDialog" class="feature-dialog" aria-labelledby="featureDialogTitle">
+    <div class="feature-dialog-shell">
+        <header class="feature-dialog-header">
+            <div class="feature-dialog-heading">
+                <span class="feature-dialog-eyebrow">SECURITY FEATURE</span>
+                <h2 id="featureDialogTitle">Feature details</h2>
+            </div>
+            <div class="feature-dialog-actions">
+                <label class="sr-only" for="featureDialogSelect">Choose a feature</label>
+                <select id="featureDialogSelect" aria-label="Navigate to another feature"></select>
+                <button id="closeFeatureDialog" class="feature-dialog-close" type="button" aria-label="Close feature details" title="Close">×</button>
+            </div>
+        </header>
+        <div id="featureDialogContent" class="feature-dialog-content"></div>
+    </div>
+</dialog>
+
+<!-- JAVASCRIPT -->
+<script src="popup.js"></script>
 
 </body>
 </html>

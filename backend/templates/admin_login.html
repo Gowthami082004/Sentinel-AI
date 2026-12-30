@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Sentinel AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin_login.css') }}">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT BRANDING SECTION -->
+    <div class="branding-section">
+
+        <div class="brand-header">
+            <div class="logo">
+                <i class="shield-icon">🛡</i>
+            </div>
+
+            <div>
+                <h1>Sentinel AI</h1>
+                <p>AI-Powered Secure Browsing Assistant</p>
+            </div>
+        </div>
+
+        <div class="brand-divider"></div>
+
+        <h3 class="brand-tagline">
+            Detect <span>•</span> Analyse <span>•</span> Stay Safe
+        </h3>
+
+        <div class="security-illustration">
+            <div class="glow-circle"></div>
+            <div class="large-shield">🛡</div>
+            <div class="security-text">
+                <h2>Smarter Security.</h2>
+                <h2>Safer Browsing.</h2>
+            </div>
+        </div>
+
+        <p class="brand-footer">
+            Protecting users through intelligent website analysis.
+        </p>
+
+    </div>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+    <div class="login-section">
+
+        <div class="login-card">
+
+            <div class="admin-icon">♟</div>
+
+            <h2>Admin Login</h2>
+            <p class="login-subtitle">
+                Access your admin dashboard
+            </p>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form action="{{ url_for('admin_login') }}"
+                  method="POST">
+
+                <!-- Username -->
+                <div class="input-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">👤</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()"
+                                aria-label="Show password">
+                            <span id="eyeIcon">👁</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me -->
+                <div class="login-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Remember Me</span>
+                    </label>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-btn">
+                    <span>➜</span> Login
+                </button>
+
+            </form>
+
+            <div class="secure-access">
+                <span></span>
+                Secure Admin Access
+                <span></span>
+            </div>
+
+            <div class="secure-icon">🛡</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    function togglePassword() {
+        const password = document.getElementById("password");
+        const eyeIcon = document.getElementById("eyeIcon");
+
+        if (password.type === "password") {
+            password.type = "text";
+            eyeIcon.textContent = "🙈";
+        } else {
+            password.type = "password";
+            eyeIcon.textContent = "👁";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+    "selected_threshold": 0.5295292358728461,
+    "selection_method": "maximum_phishing_f1_on_validation_set",
+    "validation_best_f1": 0.9876571385101082,
+    "positive_class": 1,
+    "class_convention": {
+        "0": "Legitimate",
+        "1": "Phishing"
+    },
+    "random_state": 42
+}

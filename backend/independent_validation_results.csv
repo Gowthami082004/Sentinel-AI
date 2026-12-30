@@ -1,0 +1,8 @@
+URL,Phishing Probability (%),Threshold,Predicted Label,Prediction,Actual Label,Actual Class,Correct
+https://www.google.com,0.08,0.5,0,Legitimate,0,Legitimate,True
+https://www.microsoft.com,0.31,0.5,0,Legitimate,0,Legitimate,True
+https://www.github.com,0.12,0.5,0,Legitimate,0,Legitimate,True
+https://www.wikipedia.org,0.01,0.5,0,Legitimate,0,Legitimate,True
+https://www.amazon.in,1.7,0.5,0,Legitimate,0,Legitimate,True
+https://www.flipkart.com,0.48,0.5,0,Legitimate,0,Legitimate,True
+http://testsafebrowsing.appspot.com/s/phishing.html,97.65,0.5,1,Phishing,1,Phishing,True

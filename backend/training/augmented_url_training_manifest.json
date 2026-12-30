@@ -1,0 +1,53 @@
+{
+  "labelMapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "sources": {
+    "sentinel_base": {
+      "path": "D:\\MY PROJECTS\\SentinelAI\\backend\\training\\url_training_data.csv",
+      "sha256": "57c89bebfd22da692949539c8553f35ad4b8440a6a1c0731838199e693ba179a"
+    },
+    "urlhaus_tranco": {
+      "path": "C:\\Users\\HP\\Downloads\\archive (6).zip",
+      "sha256": "8f214d71bd79ffdff0f6e79ae69fe3f815db835707526087a56ec7cddd525611",
+      "sourceLabelMapping": {
+        "1": "phishing",
+        "0": "legitimate"
+      }
+    },
+    "good_bad_urls": {
+      "path": "C:\\Users\\HP\\Downloads\\archive (3).zip",
+      "sha256": "d2076cdfb371b9da65b7b8b8fcf71d2b1a7544f5002345fde0e5f15c9d6eb61f",
+      "sourceLabelMapping": {
+        "bad": "phishing",
+        "good": "legitimate"
+      }
+    }
+  },
+  "rawRows": {
+    "sentinel_base": 247171,
+    "urlhaus_tranco": 48812,
+    "good_bad_urls": 549346
+  },
+  "invalidRows": {
+    "good_bad_urls_url": 972
+  },
+  "conflictingUrlsRemoved": 7,
+  "conflictingRowsRemoved": 19,
+  "duplicateRowsRemoved": 43625,
+  "finalRows": 800713,
+  "finalLabels": {
+    "phishing_0": 243532,
+    "legitimate_1": 557181
+  },
+  "finalRowsBySource": {
+    "sentinel_base": 245926,
+    "urlhaus_tranco": 48801,
+    "good_bad_urls": 505986
+  },
+  "excludedInputs": {
+    "fixed_values_ds.csv": "Feature columns only; no raw URL field for Sentinel's current URL string model.",
+    "archive (4) Parquet files": "Not used in this CSV ingestion run; no raw-URL schema was verified."
+  }
+}

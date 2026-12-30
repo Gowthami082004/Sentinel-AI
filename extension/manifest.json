@@ -1,9 +1,32 @@
 {
-  "manifest_version": 3,
-  "name": "Sentinel AI",
-  "version": "1.0.0",
-  "description": "AI-powered secure browsing assistant for detecting suspicious and phishing websites.",
-  "action": {
-    "default_popup": "popup.html"
-  }
+    "manifest_version": 3,
+    "name": "Sentinel AI",
+    "version": "1.0",
+    "description": "AI-Powered Secure Browsing Assistant",
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "permissions": [
+        "activeTab",
+        "scripting",
+        "tabs",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://127.0.0.1:5004/*"
+    ],
+    "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+   ],
+    "action": {
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png"
+        },
+        "default_popup": "popup.html"
+    }
 }

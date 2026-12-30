@@ -1,0 +1,31 @@
+{
+  "input": "backend\\training\\augmented_url_training_data.csv",
+  "output": "backend\\training\\augmented_url_training_sample.csv",
+  "seed": 42,
+  "maxPerSourceClass": 20000,
+  "labelMapping": {
+    "0": "phishing",
+    "1": "legitimate"
+  },
+  "sourceCounts": {
+    "good_bad_urls/label_0": 113641,
+    "good_bad_urls/label_1": 392345,
+    "sentinel_base/label_0": 105488,
+    "sentinel_base/label_1": 140438,
+    "urlhaus_tranco/label_0": 24403,
+    "urlhaus_tranco/label_1": 24398
+  },
+  "selectedCounts": {
+    "good_bad_urls/label_0": 20000,
+    "good_bad_urls/label_1": 20000,
+    "sentinel_base/label_0": 20000,
+    "sentinel_base/label_1": 20000,
+    "urlhaus_tranco/label_0": 20000,
+    "urlhaus_tranco/label_1": 20000
+  },
+  "selectedTotal": 120000,
+  "classTotals": {
+    "phishing_0": 60000,
+    "legitimate_1": 60000
+  }
+}

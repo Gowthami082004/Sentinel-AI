@@ -1,0 +1,90 @@
+{
+    "model_version": "URL-Normalized-Redirect-Aware-Hashing-LogisticRegression-v2",
+    "dataset_path": "D:\\MY PROJECTS\\SentinelAI\\backend\\training\\url_training_data.csv",
+    "clean_records": 246746,
+    "conflicting_urls_removed": 0,
+    "duplicate_urls_removed": 425,
+    "split": {
+        "train_records": 147217,
+        "validation_records": 54348,
+        "test_records": 45181,
+        "train_domains": 108774,
+        "validation_domains": 36258,
+        "test_domains": 36258,
+        "domain_overlap": 0,
+        "train_internal_label_counts": {
+            "0": 84345,
+            "1": 62872
+        },
+        "validation_internal_label_counts": {
+            "0": 28133,
+            "1": 26215
+        },
+        "test_internal_label_counts": {
+            "0": 28085,
+            "1": 17096
+        }
+    },
+    "threshold": {
+        "model_version": "URL-Normalized-Redirect-Aware-Hashing-LogisticRegression-v2",
+        "selected_threshold": 0.31793599063785216,
+        "selection_method": "maximum_phishing_f1_on_validation_set",
+        "validation_best_f1": 0.9859641792178686,
+        "positive_class": 1,
+        "class_convention": {
+            "0": "Legitimate",
+            "1": "Phishing"
+        },
+        "random_state": 42
+    },
+    "validation_metrics": {
+        "threshold": 0.31793599063785216,
+        "accuracy": 0.9864024435121808,
+        "precision": 0.9818429414434862,
+        "recall": 0.9901201602136182,
+        "f1": 0.9859641792178686,
+        "false_positive_rate": 0.01706181352859631,
+        "false_negative_rate": 0.009879839786381843,
+        "confusion_matrix": [
+            [
+                27653,
+                480
+            ],
+            [
+                259,
+                25956
+            ]
+        ],
+        "true_negatives": 27653,
+        "false_positives": 480,
+        "false_negatives": 259,
+        "true_positives": 25956
+    },
+    "test_metrics": {
+        "threshold": 0.31793599063785216,
+        "accuracy": 0.9800579889776676,
+        "precision": 0.963535405575591,
+        "recall": 0.9845577912962097,
+        "f1": 0.9739331693910025,
+        "false_positive_rate": 0.02268114651949439,
+        "false_negative_rate": 0.01544220870379036,
+        "confusion_matrix": [
+            [
+                27448,
+                637
+            ],
+            [
+                264,
+                16832
+            ]
+        ],
+        "true_negatives": 27448,
+        "false_positives": 637,
+        "false_negatives": 264,
+        "true_positives": 16832,
+        "roc_auc": 0.9897272481284464
+    },
+    "model_path": "D:\\MY PROJECTS\\SentinelAI\\backend\\training\\models\\url_phishing_model_v2_candidate.joblib",
+    "threshold_path": "D:\\MY PROJECTS\\SentinelAI\\backend\\training\\models\\url_phishing_model_v2_candidate_threshold.json",
+    "test_predictions_path": "D:\\MY PROJECTS\\SentinelAI\\backend\\training\\models\\url_phishing_model_v2_candidate_test_predictions.csv"
+}

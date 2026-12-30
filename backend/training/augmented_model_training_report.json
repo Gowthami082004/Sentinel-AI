@@ -1,0 +1,44 @@
+{
+  "modelVersion": "URL-Character-Word-Hashing-Numeric-LogisticRegression-v3",
+  "productionModel": "models/url_phishing_model.joblib",
+  "rollbackModel": "models/url_phishing_model_pre_augmented_20261128.joblib",
+  "trainingData": {
+    "normalizedRows": 800713,
+    "fitRows": 120000,
+    "fitLabelTotals": {
+      "phishing": 60000,
+      "legitimate": 60000
+    },
+    "fitSources": [
+      "Sentinel/PhiUSIIL existing URL data",
+      "Tranco + URLhaus URL dataset",
+      "good/bad phishing_site_urls dataset"
+    ],
+    "split": "80/20 GroupShuffleSplit by registered domain",
+    "trainDomains": 62260,
+    "heldOutDomains": 15566,
+    "overlappingDomains": 0,
+    "heldOutRows": 24140
+  },
+  "features": {
+    "characterNgrams": "2-5 characters, 131072 fixed hash buckets",
+    "wordNgrams": "1-2 tokens, 32768 fixed hash buckets",
+    "numericUrlFeatures": true,
+    "classifier": "Balanced Logistic Regression"
+  },
+  "heldOutMetrics": {
+    "accuracy": 0.9399,
+    "precision": 0.9565,
+    "phishingRecall": 0.9222,
+    "f1": 0.9390,
+    "rocAuc": 0.9854,
+    "falsePositiveRate": 0.0422,
+    "falseNegativeRate": 0.0778,
+    "confusionMatrixRowsLegitimatePhishingColumnsLegitimatePhishing": [
+      [11529, 508],
+      [942, 11161]
+    ]
+  },
+  "independentUrlChecks": "candidate_independent_validation.csv",
+  "environmentLimit": "The full normalized dataset is retained; fitting used a reproducible balanced per-source sample because available RAM was below 1 GB."
+}
