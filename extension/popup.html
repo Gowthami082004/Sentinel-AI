@@ -714,11 +714,7 @@
 
         <div class="content-disclaimer">
 
-            <small>
-                Content detection uses rule-based indicators.
-                The score is not a calibrated probability and
-                does not guarantee that a webpage is safe.
-            </small>
+            
 
         </div>
 
@@ -861,7 +857,7 @@
                             <button type="button" id="xaiSpeakButton">Play</button>
                             <button type="button" id="xaiPauseButton" disabled>Pause</button>
                             <button type="button" id="xaiReplayButton" disabled>Replay</button>
-                            <label>Voice <select id="xaiVoiceSelect" aria-label="Narration voice"><option value="">Default</option></select></label>
+                            
                             <label>Speed <input id="xaiVoiceRate" type="range" min="0.7" max="1.3" step="0.1" value="1" aria-label="Narration speed"><span id="xaiVoiceRateValue">1×</span></label>
                         </div>
                         <p id="xaiSubtitles" class="xai-subtitles" aria-live="polite">Scan results will be narrated here.</p>
@@ -899,30 +895,7 @@
                         </ul>
                     </section>
 
-                    <h4 class="xai-model-heading">ML model feature contributions</h4>
-                    <p class="xai-module-note">Contribution bars below are model inputs only. Positive values extend right; negative values extend left.</p>
-
-                    <ul id="xaiReasons">
-
-                        <li>
-                            Explanations will appear after analysis.
-                        </li>
-
-                    </ul>
-
-                    <div class="tip-box">
-                        <b>Reading the explanation</b>
-                        <span>Each contribution is one model input's influence for this URL. Positive supports phishing; negative supports legitimate. It does not prove why a site is harmful.</span>
-                    </div>
-
-                    <section class="xai-module" aria-labelledby="xaiDecisionTitle">
-                        <h4 id="xaiDecisionTitle">AI Decision Summary</h4>
-                        <p id="xaiDecisionSummary" class="xai-anatomy-explanation">The scan summary will appear after analysis.</p>
-                    </section>
-                    <section class="xai-module" aria-labelledby="xaiRecommendationTitle">
-                        <h4 id="xaiRecommendationTitle">Security Recommendation</h4>
-                        <p id="xaiSecurityRecommendation" class="xai-anatomy-explanation">Run a scan to receive guidance based on its results.</p>
-                    </section>
+                    
 
                 </div>
 
@@ -1015,7 +988,7 @@
                             <li>20–39: Low Trust</li>
                             <li>0–19: Very Low Trust</li>
                         </ul>
-                        <small>These are interface categories, not proof that a website is safe or malicious.</small>
+                       
                     </details>
 
                     <p class="trust-security-notice">The Website Trust Score is an automated estimate from available URL security indicators. It does not verify ownership, business legitimacy, reputation, server security, or every page element. Use caution before sharing personal or financial information.</p>
@@ -1256,10 +1229,7 @@
                         Your cyber risk score will appear here.
                     </p>
 
-                    <div class="tip-box">
-                        <b>How it is calculated</b>
-                        <span>The profile summarizes explicit scans only; newer scans have more influence. It is a learning aid, not a judgment of the user.</span>
-                    </div>
+                
 
                 </div>
 
@@ -1315,22 +1285,7 @@
                         </div>
                         <p class="twin-muted">Counts and scores use the latest 30 recorded scans; the timeline can show up to 30 entries.</p>
 
-                        <div class="twin-score-card">
-                            <div><strong id="twinPersonalScore">Not available</strong><span>Personal Cybersecurity Score</span></div>
-                            <div><strong id="twinTrendStatus">Insufficient Data</strong><span>Historical exposure trend</span></div>
-                        </div>
-                        <p id="twinTrendDescription" class="twin-muted">Record at least four scans to compare earlier and recent exposure.</p>
-
-                        <strong>Observed Security Patterns</strong>
-                        <ul id="twinBehaviorInsights" class="twin-insights"><li>Record scans to identify repeated security exposure patterns.</li></ul>
-
-                        <strong>Risk Exposure Breakdown</strong>
-                        <div id="twinDimensions" class="twin-dimensions"></div>
-
-                        <strong>Previously Encountered Threats</strong>
-                        <p id="twinRepeatWarning" class="twin-repeat-warning" role="status" hidden></p>
-                        <ul id="twinThreatMemory" class="history-list"><li>No repeated elevated hostnames recorded.</li></ul>
-
+                    
                         <strong>Your Security Journey</strong>
                         <div class="twin-history-controls">
                             <label for="cyberTwinHistoryFilter">Show</label>
@@ -1387,22 +1342,11 @@
                     <h3>Personalized Security Recommendations</h3>
 
                     <p>
-                        Turns your recorded scan patterns into practical next steps. Coaching updates when new scan evidence changes your profile; it does not infer intent or guarantee safety.
-                    </p>
-
-                    <div class="coach-profile-summary">
-                        <strong id="coachProfileHeadline">Your coaching profile is starting</strong>
-                        <p id="coachProfileSummary">Scan websites to build recommendations from your own recorded security indicators.</p>
-                    </div>
-
-                    <div class="coach-next-habit">
-                        <span>YOUR NEXT SECURITY HABIT</span>
-                        <p id="coachNextHabit">Check the registered domain before sharing sensitive information.</p>
-                    </div>
+                        The AI Cyber Coach provides personalized security recommendations based on your browsing history and detected threats. It helps you understand potential risks and suggests actions to improve your online safety.</p>    
 
                     <ul id="recommendations">
 
-                        <li class="coach-card">
+                        <li class="coach-card" style="color: black;">
                             Recommendations will appear here.
                         </li>
 

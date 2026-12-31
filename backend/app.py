@@ -3197,8 +3197,9 @@ def scan_url():
             "This does not guarantee safety."
         )
 
+
     # ==================================================
-    # 24. SAVE SCAN EVENT
+    # 24. SAVE SCAN EVENT AND TRACK INSTALLATION
     # ==================================================
 
     event_id = None
@@ -3209,12 +3210,42 @@ def scan_url():
 
         with get_profile_db() as connection:
 
+            # 1. Register installation or update last activity
             connection.execute(
+                """
+                INSERT INTO installations (
+                    install_id,
+                    registered_at,
+                    last_active_at,
+                    status
+                )
+                VALUES (
+                    ?,
+                    CURRENT_TIMESTAMP,
+                    CURRENT_TIMESTAMP,
+                    'Active'
+                )
+                ON CONFLICT(install_id)
+                DO UPDATE SET
+                    last_active_at = CURRENT_TIMESTAMP,
+                    status = 'Active'
+                """,
+                (install_id,)
+            )
 
-                "INSERT INTO scan_events "
-                "(event_id, install_id, hostname, risk_score, classification, url_indicators_json) "
-                "VALUES (?, ?, ?, ?, ?, ?)",
-
+            # 2. Store website scan information
+            connection.execute(
+                """
+                INSERT INTO scan_events (
+                    event_id,
+                    install_id,
+                    hostname,
+                    risk_score,
+                    classification,
+                    url_indicators_json
+                )
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
                 (
                     event_id,
                     install_id,
@@ -3222,28 +3253,40 @@ def scan_url():
                     risk_score,
                     risk_level,
                     json.dumps([
-                        {"key": check.get("key"), "status": check.get("status")}
+                        {
+                            "key": check.get("key"),
+                            "status": check.get("status")
+                        }
                         for check in analyze_url_checks(
-                            url, phishing_probability, scoring_method, is_known_hostname
+                            url,
+                            phishing_probability,
+                            scoring_method,
+                            is_known_hostname
                         )
                     ])
                 )
-
             )
 
+            # 3. Maintain existing scan history limit
             connection.execute(
-
-                "DELETE FROM scan_events WHERE install_id = ? AND rowid NOT IN ("
-                "SELECT rowid FROM scan_events WHERE install_id = ? "
-                "ORDER BY created_at DESC, rowid DESC LIMIT ?)",
-
+                """
+                DELETE FROM scan_events
+                WHERE install_id = ?
+                AND rowid NOT IN (
+                    SELECT rowid
+                    FROM scan_events
+                    WHERE install_id = ?
+                    ORDER BY created_at DESC, rowid DESC
+                    LIMIT ?
+                )
+                """,
                 (
                     install_id,
                     install_id,
                     MAX_STORED_PROFILE_EVENTS
                 )
-
             )
+
 
     # ==================================================
     # 25. API RESPONSE
@@ -4097,6 +4140,10 @@ def admin_required(function):
 
     return decorated_function
 
+# ==========================================================
+# ADMIN LOGIN
+# ==========================================================
+
 @app.route("/admin/login", methods=["GET", "POST"])
 def admin_login():
 
@@ -4123,45 +4170,237 @@ def admin_login():
                 (username,)
             ).fetchone()
 
+        # Verify admin credentials
         if admin and check_password_hash(
             admin["password_hash"], password
         ):
 
             session.clear()
+
             session["admin_id"] = admin["admin_id"]
             session["admin_username"] = admin["username"]
+
             session.permanent = (
                 request.form.get("remember") == "on"
             )
 
+            # Record successful login
+            with get_profile_db() as connection:
+
+                connection.execute(
+                    """
+                    INSERT INTO admin_audit_log (
+                        admin_id,
+                        action
+                    )
+                    VALUES (?, ?)
+                    """,
+                    (
+                        admin["admin_id"],
+                        "Admin Login"
+                    )
+                )
+
             flash("Login successful!", "success")
+
             return redirect(url_for("admin_dashboard"))
 
         flash("Invalid username or password.", "danger")
 
     return render_template("admin_login.html")
 
+# ==========================================================
+# ADMIN DASHBOARD
+# ==========================================================
 
 @app.route("/admin/dashboard")
 @admin_required
 def admin_dashboard():
 
+    admin_id = session.get("admin_id")
+
+    with get_profile_db() as connection:
+
+        # 1. Record dashboard access
+        connection.execute(
+            """
+            INSERT INTO admin_audit_log (
+                admin_id,
+                action
+            )
+            VALUES (?, ?)
+            """,
+            (admin_id, "Viewed Admin Dashboard")
+        )
+
+        # 2. Total installations
+        total_installations = connection.execute(
+            "SELECT COUNT(*) FROM installations"
+        ).fetchone()[0]
+
+        # 3. Active installations
+        active_installations = connection.execute(
+            """
+            SELECT COUNT(*)
+            FROM installations
+            WHERE status = 'Active'
+            """
+        ).fetchone()[0]
+
+        # 4. Total website scans
+        total_scans = connection.execute(
+            "SELECT COUNT(*) FROM scan_events"
+        ).fetchone()[0]
+
+        # 5. Security classification statistics
+        classification_data = connection.execute(
+            """
+            SELECT
+                LOWER(TRIM(classification)) AS classification,
+                COUNT(*) AS total
+            FROM scan_events
+            GROUP BY LOWER(TRIM(classification))
+            """
+        ).fetchall()
+
+        classification_counts = {
+            "safe": 0,
+            "suspicious": 0,
+            "dangerous": 0
+        }
+
+        for row in classification_data:
+            if row["classification"] in classification_counts:
+                classification_counts[row["classification"]] = row["total"]
+
+        # 6. Installation management
+        installations = connection.execute(
+            """
+            SELECT
+                install_id,
+                registered_at,
+                last_active_at,
+                status
+            FROM installations
+            ORDER BY last_active_at DESC
+            """
+        ).fetchall()
+
+        installations = [dict(row) for row in installations]
+
+        # 7. Recent website scans
+        recent_scans = connection.execute(
+            """
+            SELECT
+                event_id,
+                install_id,
+                hostname,
+                risk_score,
+                classification,
+                created_at,
+                content_score
+            FROM scan_events
+            ORDER BY created_at DESC, rowid DESC
+            LIMIT 10
+            """
+        ).fetchall()
+
+        recent_scans = [dict(row) for row in recent_scans]
+
+        # 8. Complete scan history
+        scan_history = connection.execute(
+            """
+            SELECT
+                event_id,
+                install_id,
+                hostname,
+                risk_score,
+                classification,
+                content_score,
+                created_at,
+                url_indicators_json,
+                indicators_json
+            FROM scan_events
+            ORDER BY created_at DESC, rowid DESC
+            LIMIT 200
+            """
+        ).fetchall()
+
+        scan_history = [dict(row) for row in scan_history]
+
+        # 9. Admin activity logs
+        activity_logs = connection.execute(
+            """
+            SELECT
+                l.log_id,
+                u.username,
+                l.action,
+                l.event_id,
+                l.created_at
+            FROM admin_audit_log AS l
+            LEFT JOIN admin_users AS u
+                ON l.admin_id = u.admin_id
+            ORDER BY l.log_id DESC
+            LIMIT 100
+            """
+        ).fetchall()
+
+        activity_logs = [dict(row) for row in activity_logs]
+
+    # 10. Render dashboard
     return render_template(
         "admin_dashboard.html",
-        admin_username=session.get("admin_username")
+
+        admin_username=session.get("admin_username"),
+
+        # Statistics
+        total_installations=total_installations,
+        active_installations=active_installations,
+        total_scans=total_scans,
+
+        safe_count=classification_counts["safe"],
+        suspicious_count=classification_counts["suspicious"],
+        dangerous_count=classification_counts["dangerous"],
+
+        # Dashboard data
+        installations=installations,
+        recent_scans=recent_scans,
+        scan_history=scan_history,
+        activity_logs=activity_logs
     )
 
+
+# ==========================================================
+# ADMIN LOGOUT
+# ==========================================================
 
 @app.route("/admin/logout")
 @admin_required
 def admin_logout():
 
+    admin_id = session.get("admin_id")
+
+    # 1. Record logout activity
+    with get_profile_db() as connection:
+
+        connection.execute(
+            """
+            INSERT INTO admin_audit_log (
+                admin_id,
+                action
+            )
+            VALUES (?, ?)
+            """,
+            (admin_id, "Admin Logout")
+        )
+
+    # 2. Clear admin session
     session.clear()
-    flash("You have been logged out.", "success")
+
+    # 3. Display logout confirmation
+    flash("You have been logged out successfully.", "success")
 
     return redirect(url_for("admin_login"))
-
-
 
 # ======================================================
 # 28. START SENTINEL AI SERVER

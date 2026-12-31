@@ -1307,7 +1307,7 @@ section { margin-top: 12px; }
 .coach-plan-content > strong { align-self: center; color: #f0dcff; font-size: 11px; line-height: 1.45; }
 .coach-priority { justify-self: end; padding: 3px 6px; color: #f7d7a2; background: rgba(187,125,45,.14); border-radius: 999px; font-size: 8px; font-weight: 800; white-space: nowrap; }
 .coach-plan-content p { grid-column: 1 / -1; margin: 0 !important; color: #d2c9de !important; font-size: 10px !important; line-height: 1.55 !important; }
-.coach-plan-content p.coach-action { padding: 7px 8px; color: #e9e0f3 !important; background: rgba(255,255,255,.035); border-left: 2px solid #b68bdb; border-radius: 0 6px 6px 0; }
+.coach-plan-content p.coach-action { padding: 7px 8px; color: black !important; background: rgba(255,255,255,.035); border-left: 2px solid #b68bdb; border-radius: 0 6px 6px 0; }
 .coach-plan-content small { grid-column: 1 / -1; color: #9f95ae; font-size: 8px; line-height: 1.4; overflow-wrap: anywhere; }
 
 .secondary-btn {

@@ -1705,6 +1705,8 @@ function initializeXaiNarrator() {
             speakXaiText(`${heuristic.querySelector("span")?.textContent}. ${heuristic.dataset.explanation}`);
         }
     });
+    
+
     getElement("xaiExplainComponent")?.addEventListener("click", () => {
         if (selectedXaiComponent) speakXaiText(`${selectedXaiComponent.value}. ${selectedXaiComponent.reason}`);
     });
